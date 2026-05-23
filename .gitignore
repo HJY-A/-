@@ -1,0 +1,18 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Models (user-generated, should be placed manually)
+models/*.glb
+models/*.gltf
+models/*.bin
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Logs
+*.log

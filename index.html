@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浙江树人学院 - 数字孪生校园系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="container"></div>
+
+  <!-- 顶部标题 -->
+  <div id="header">
+    <h1>数字孪生校园系统</h1>
+    <span>浙江树人学院 · Three.js 交互展示</span>
+  </div>
+
+  <!-- 信息面板 -->
+  <div id="info-panel">
+    <div id="info-header">
+      <span id="info-title">对象信息</span>
+      <button id="info-close">&times;</button>
+    </div>
+    <div id="info-body">
+      <img id="info-image" src="" alt="">
+      <h3 id="info-name"></h3>
+      <p id="info-desc"></p>
+      <div id="info-details"></div>
+    </div>
+  </div>
+
+  <!-- 视角控制 -->
+  <div id="view-controls">
+    <button class="view-btn active" data-view="default">
+      <span class="icon">&#9962;</span>
+      <span>默认</span>
+    </button>
+    <button class="view-btn" data-view="bird">
+      <span class="icon">&#9992;</span>
+      <span>鸟瞰</span>
+    </button>
+    <button class="view-btn" data-view="first">
+      <span class="icon">&#128100;</span>
+      <span>漫游</span>
+    </button>
+    <button class="view-btn" data-view="top">
+      <span class="icon">&#8593;</span>
+      <span>俯视</span>
+    </button>
+  </div>
+
+  <!-- 图层控制 -->
+  <div id="layer-controls">
+    <div class="layer-title">图层控制</div>
+    <label class="layer-item">
+      <input type="checkbox" data-layer="buildings" checked>
+      <span class="layer-color" style="background:#4a90d9"></span>
+      <span>建筑</span>
+    </label>
+    <label class="layer-item">
+      <input type="checkbox" data-layer="vegetation" checked>
+      <span class="layer-color" style="background:#2ecc71"></span>
+      <span>植被</span>
+    </label>
+    <label class="layer-item">
+      <input type="checkbox" data-layer="roads" checked>
+      <span class="layer-color" style="background:#95a5a6"></span>
+      <span>道路</span>
+    </label>
+    <label class="layer-item">
+      <input type="checkbox" data-layer="infrastructure" checked>
+      <span class="layer-color" style="background:#f39c12"></span>
+      <span>基础设施</span>
+    </label>
+  </div>
+
+  <!-- 功能控制 -->
+  <div id="function-controls">
+    <button id="toggle-rotation" class="fn-btn" title="自动旋转">
+      <span>&#8635;</span>
+    </button>
+    <button id="toggle-daynight" class="fn-btn" title="昼夜切换">
+      <span>&#9789;</span>
+    </button>
+    <button id="reset-camera" class="fn-btn" title="重置视角">
+      <span>&#9678;</span>
+    </button>
+    <button id="toggle-help" class="fn-btn" title="帮助">
+      <span>&#10068;</span>
+    </button>
+  </div>
+
+  <!-- 帮助弹窗 -->
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="modal-close">&times;</span>
+      <h2>操作帮助</h2>
+      <ul>
+        <li><strong>左键拖拽</strong> - 旋转视角</li>
+        <li><strong>滚轮</strong> - 缩放视角</li>
+        <li><strong>右键拖拽</strong> - 平移视角</li>
+        <li><strong>点击对象</strong> - 查看信息</li>
+        <li><strong>视角按钮</strong> - 切换预设视角</li>
+        <li><strong>图层控制</strong> - 显示/隐藏对象类别</li>
+        <li><strong>自动旋转</strong> - 开启后视角自动环绕</li>
+        <li><strong>昼夜切换</strong> - 切换场景光照</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 加载提示 -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>正在加载数字孪生校园...</p>
+  </div>
+
+  <!-- Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
